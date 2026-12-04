@@ -1,6 +1,6 @@
 import TaskCard from './TaskCard.jsx';
 
-export default function BoardColumn({ title, tasks, onDelete }) {
+export default function BoardColumn({ title,onEdit, tasks, onDelete }) {
   return (
     <section className="column">
       <header className="column__header">
@@ -9,7 +9,8 @@ export default function BoardColumn({ title, tasks, onDelete }) {
       </header>
       <div className="column__list">
         {tasks.map(task => (
-          <TaskCard key={task.id} task={task} onDelete={onDelete} />
+          <TaskCard key={task.id} task={task}   onEdit={onEdit}
+          onDelete={onDelete} />
         ))}
       </div>
     </section>

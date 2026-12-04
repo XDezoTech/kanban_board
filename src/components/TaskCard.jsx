@@ -1,4 +1,4 @@
-export default function TaskCard({ task, onDelete }) {
+export default function TaskCard({ task, onEdit, onDelete }) {
   return (
     <article className="task-card">
       <h3 className="task-card__title">{task.title}</h3>
@@ -11,6 +11,15 @@ export default function TaskCard({ task, onDelete }) {
       <div className="task-card__actions">
         <button
           type="button"
+          className="button button--ghost button--icon"
+          onClick={() => onEdit(task)}
+          title="Edit task"
+          aria-label="Edit task"
+          >
+          <i className="fa-solid fa-pen"></i>
+        </button> 
+        <button
+          type="button"
           className="button button--danger button--icon"
           onClick={() => onDelete(task)}
           title="Delete task"
@@ -20,5 +29,6 @@ export default function TaskCard({ task, onDelete }) {
         </button>
       </div>
     </article>
+    
   );
 }

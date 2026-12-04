@@ -64,6 +64,10 @@ input, select, textarea {
   background: var(--primary); color: #fff; border-radius: 8px;
 }
 
+.field__error { margin: 0; color: var(--danger); font-size: 0.78rem; font-weight: 500; }
+.required { color: var(--danger); }
+[aria-invalid='true'] { border-color: var(--danger); }
+
 /* Board page */
 .board-page {
   flex: 1; width: 100%; max-width: 1600px;
