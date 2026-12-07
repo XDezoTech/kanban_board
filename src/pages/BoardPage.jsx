@@ -8,7 +8,9 @@ import { useBoard } from '../context/BoardContext.jsx';
 export default function BoardPage() {
   const { board, sortedColumns, addTask, updateTask, deleteTask } = useBoard();
   const [taskForm, setTaskForm] = useState(null); // null | { task? }
+  const [search, setSearch] = useState('');
   const [taskToDelete, setTaskToDelete] = useState(null);
+
 
   function handleSubmit(values) {
     if (taskForm?.task) updateTask(taskForm.task.id, values);
@@ -29,6 +31,9 @@ export default function BoardPage() {
             + New task
           </button>
         </header>
+        <div className="board-toolbar">
+          <SearchBar value={search} onChange={setSearch} />
+        </div>
         <div className="board-columns">
           {sortedColumns.map(column => (
             <BoardColumn

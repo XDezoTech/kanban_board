@@ -22,3 +22,34 @@ export const INITIAL_TASKS = [
   { id: 't4', title: 'Review keyboard nav', description: 'Check focus order.', priority: 'medium', status: 'review', dueDate: '', assignee: 'Sagar', createdAt: new Date().toISOString() },
   { id: 't5', title: 'Publish README', description: 'Document setup and features.', priority: 'low', status: 'done', dueDate: '', assignee: 'Sagar', createdAt: new Date().toISOString() },
 ];
+
+export function filterTasks(tasks, { search = '', priority = 'all', assignee = 'all', due = 'all' } = {}) {
+  const term = search.trim().toLowerCase();
+  const today = new Date().toISOString().slice(0, 10);
+
+  return tasks.filter(task => {
+    if (term) {
+      const haystack = `${task.title} ${task.description || ''}`.toLowerCase();
+      if (!haystack.includes(term)) return false;
+    }
+    if (priority !== 'all' && task.priority !== priority) return false;
+    if (assignee !== 'all') {
+      if (assignee === 'unassigned') {
+        if ((task.assignee || '').trim()) return false;
+      } else if (task.assignee !== assignee) return false;
+    }
+    if (due !== 'all') {
+      if (due === 'none') { if (task.dueDate) return false; }
+      else {
+        if (!task.dueDate) return false;
+        if (due === 'overdue' && !(task.dueDate < today)) return false;
+        if (due === 'today' && task.dueDate !== today) return false;
+        if (due === 'week') {
+          const diff = (new Date(task.dueDate) - new Date(today)) / 86400000;
+          if (diff < 0 || diff > 7) return false;
+        }
+      }
+    }
+    return true;
+  });
+}
