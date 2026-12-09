@@ -53,3 +53,8 @@ export function filterTasks(tasks, { search = '', priority = 'all', assignee = '
     return true;
   });
 }
+export function getAssignees(tasks) {
+  const set = new Set();
+  tasks.forEach(t => { const n = (t.assignee || '').trim(); if (n) set.add(n); });
+  return Array.from(set).sort();
+}

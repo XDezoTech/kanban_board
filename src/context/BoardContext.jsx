@@ -68,3 +68,15 @@ export function useBoard() {
   if (!ctx) throw new Error('useBoard must be inside BoardProvider');
   return ctx;
 }
+function moveTask(id, newStatus) {
+  setBoard(prev => ({
+    ...prev,
+    tasks: prev.tasks.map(task =>
+      task.id === id ? { ...task, status: newStatus } : task
+    ),
+  }));
+}
+const value = useMemo(
+  () => ({ board, sortedColumns, addTask, updateTask, deleteTask, moveTask }),
+  [board, sortedColumns]
+);
