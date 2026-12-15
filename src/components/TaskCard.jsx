@@ -1,4 +1,5 @@
-export default function TaskCard({ task, onEdit, onDelete }) {
+
+export default function TaskCard({ task, columns, onEdit, onDelete, onMove }) {
   return (
     <article className="task-card">
       <h3 className="task-card__title">{task.title}</h3>
@@ -8,27 +9,39 @@ export default function TaskCard({ task, onEdit, onDelete }) {
         <span>{task.dueDate || 'No due date'}</span>
         <span className="task-card__assignee">{task.assignee || 'Unassigned'}</span>
       </div>
-      <div className="task-card__actions">
-        <button
-          type="button"
-          className="button button--ghost button--icon"
-          onClick={() => onEdit(task)}
-          title="Edit task"
-          aria-label="Edit task"
-          >
-          <i className="fa-solid fa-pen"></i>
-        </button> 
-        <button
-          type="button"
-          className="button button--danger button--icon"
-          onClick={() => onDelete(task)}
-          title="Delete task"
-          aria-label="Delete task"
+      <div className="task-card__footer">
+        <label className="sr-only" htmlFor={`move-${task.id}`}>Move {task.title} to another column</label>
+        <select
+          id={`move-${task.id}`}
+          className="task-card__move"
+          value={task.status}
+          onChange={e => onMove(task.id, e.target.value)}
         >
-          <i className="fa-solid fa-trash"></i>
-        </button>
+          {columns.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
+        </select>
+
+        <div className="task-card__actions">
+          <button
+            type="button"
+            className="button button--ghost button--icon"
+            onClick={() => onEdit(task)}
+            title="Edit task"
+            aria-label="Edit task"
+          >
+            <i className="fa-solid fa-pen"></i>
+          </button>
+
+          <button
+            type="button"
+            className="button button--danger button--icon"
+            onClick={() => onDelete(task)}
+            title="Delete task"
+            aria-label="Delete task"
+          >
+            <i className="fa-solid fa-trash"></i>
+          </button>
+        </div>
       </div>
     </article>
-    
   );
 }

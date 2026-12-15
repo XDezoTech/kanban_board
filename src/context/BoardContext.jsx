@@ -1,4 +1,6 @@
 import { createContext, useContext, useMemo, useState } from 'react';
+import useLocalStorage from '../hooks/useLocalStorage.js';
+
 import {
   DEFAULT_COLUMNS,
   INITIAL_TASKS,
@@ -16,7 +18,8 @@ const INITIAL_BOARD = {
 };
 
 export function BoardProvider({ children }) {
-  const [board, setBoard] = useState(INITIAL_BOARD);
+  const [board, setBoard] = useLocalStorage('boardly-v1', INITIAL_BOARD);
+
 
   const sortedColumns = useMemo(
     () => [...board.columns].sort((a, b) => a.order - b.order),
@@ -54,12 +57,20 @@ export function BoardProvider({ children }) {
   function deleteTask(id) {
     setBoard(prev => ({ ...prev, tasks: prev.tasks.filter(task => task.id !== id) }));
   }
-
+  function moveTask(id, newStatus) {
+  setBoard(prev => ({
+    ...prev,
+    tasks: prev.tasks.map(task =>
+      task.id === id ? { ...task, status: newStatus } : task
+    ),
+  }));
+}
   const value = useMemo(
-    () => ({ board, sortedColumns, addTask, updateTask, deleteTask }),
+    () => ({ board, sortedColumns, addTask, updateTask, deleteTask,moveTask }),
     [board, sortedColumns]
   );
 
+  
   return <BoardContext.Provider value={value}>{children}</BoardContext.Provider>;
 }
 
@@ -68,15 +79,3 @@ export function useBoard() {
   if (!ctx) throw new Error('useBoard must be inside BoardProvider');
   return ctx;
 }
-function moveTask(id, newStatus) {
-  setBoard(prev => ({
-    ...prev,
-    tasks: prev.tasks.map(task =>
-      task.id === id ? { ...task, status: newStatus } : task
-    ),
-  }));
-}
-const value = useMemo(
-  () => ({ board, sortedColumns, addTask, updateTask, deleteTask, moveTask }),
-  [board, sortedColumns]
-);

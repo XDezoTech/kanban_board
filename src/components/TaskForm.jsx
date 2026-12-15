@@ -31,7 +31,7 @@ export default function TaskForm({ task, columns, onSubmit, onClose }) {
     }
     return next;
   }
-
+  
   function handleSubmit(e) {
     e.preventDefault();
     

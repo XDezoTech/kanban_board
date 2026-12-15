@@ -11,7 +11,7 @@ import { filterTasks, getAssignees } from '../utils/taskHelpers.js';
 const EMPTY_FILTERS = { priority: 'all', assignee: 'all', due: 'all' };
 
 export default function BoardPage() {
-  const { board, sortedColumns, addTask, updateTask, deleteTask } = useBoard();
+  const { board, sortedColumns, addTask, updateTask, deleteTask, moveTask } = useBoard();
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [taskForm, setTaskForm] = useState(null);
@@ -29,6 +29,7 @@ export default function BoardPage() {
     [board.tasks, search, filters]
   );
 
+  
   function handleSubmit(values) {
     if (taskForm?.task) updateTask(taskForm.task.id, values);
     else addTask(values);
@@ -69,10 +70,12 @@ export default function BoardPage() {
           {sortedColumns.map(column => (
             <BoardColumn
               key={column.id}
-              title={column.title}
-              tasks={visibleTasks.filter(task => task.status === column.id)}
+              column={column}
+              columns={sortedColumns}
+              tasks={visibleTasks.filter(t => t.status === column.id)}
               onEdit={task => setTaskForm({ task })}
               onDelete={setTaskToDelete}
+              onMove={moveTask}
             />
           ))}
         </div>
