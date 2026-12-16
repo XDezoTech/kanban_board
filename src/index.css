@@ -272,6 +272,16 @@ input, select, textarea {
 }
 .task-card__move { flex: 1 1 120px; font-size: 0.78rem; padding: 0.3rem 0.4rem; }
 
+.task-card__header { display: flex; align-items: flex-start; gap: 0.4rem; }
+.drag-handle {
+  cursor: grab; color: var(--text-muted);
+  padding: 0.1rem 0.25rem; border-radius: 4px; touch-action: none;
+}
+.drag-handle:active { cursor: grabbing; }
+.task-card--dragging { box-shadow: 0 8px 24px rgba(0,0,0,0.16); border-color: var(--primary); }
+.column__list--over { background: #e7ecff; outline: 2px dashed var(--primary); outline-offset: -2px; }
+.column__empty { margin: 0; padding: 0.8rem 0.4rem; text-align: center; font-size: 0.82rem; color: var(--text-muted); border: 1px dashed var(--border-strong); border-radius: 8px; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }

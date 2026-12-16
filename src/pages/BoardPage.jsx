@@ -7,6 +7,8 @@ import SearchBar from '../components/SearchBar.jsx';
 import FilterMenu from '../components/FilterMenu.jsx';
 import { useBoard } from '../context/BoardContext.jsx';
 import { filterTasks, getAssignees } from '../utils/taskHelpers.js';
+import { DragDropContext } from '@hello-pangea/dnd';
+
 
 const EMPTY_FILTERS = { priority: 'all', assignee: 'all', due: 'all' };
 
@@ -35,6 +37,13 @@ export default function BoardPage() {
     else addTask(values);
     setTaskForm(null);
   }
+  function handleDragEnd(result) {
+  const { draggableId, source, destination } = result;
+  if (!destination) return;
+  if (source.droppableId === destination.droppableId && source.index === destination.index) return;
+  moveTask(draggableId, destination.droppableId, destination.index);
+}
+
 
   return (
     <div className="app">
@@ -66,6 +75,7 @@ export default function BoardPage() {
             </button>
           </div>
         ) : null}
+        <DragDropContext onDragEnd={handleDragEnd}>
         <div className="board-columns">
           {sortedColumns.map(column => (
             <BoardColumn
@@ -73,12 +83,22 @@ export default function BoardPage() {
               column={column}
               columns={sortedColumns}
               tasks={visibleTasks.filter(t => t.status === column.id)}
+              isDragDisabled={isFiltering}
               onEdit={task => setTaskForm({ task })}
               onDelete={setTaskToDelete}
-              onMove={moveTask}
+              onMove={id =>
+                moveTask(
+                  id,
+                  sortedColumns.find(
+                    c => c.id !== board.tasks.find(t => t.id === id)?.status
+                  )?.id,
+                  0
+                )
+              }
             />
           ))}
         </div>
+      </DragDropContext>
       </main>
       {taskForm ? (
         <TaskForm key={taskForm.task?.id || 'new'} task={taskForm.task} columns={sortedColumns} onSubmit={handleSubmit} onClose={() => setTaskForm(null)} />
