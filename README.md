@@ -40,10 +40,4 @@ a column id. Rendering per column filters that array.
 - **Accessible move select** on every card so keyboard users have a fallback.
 - **Sanitization on load** prevents a corrupted localStorage entry from crashing the app.
 
-## Known limitations
-- Single board (multi-board is a bonus feature)
-- No undo for deletion
-- No backend / no authentication
 
-## Live demo
-[Add deployment URL here]
