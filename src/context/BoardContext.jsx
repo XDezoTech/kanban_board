@@ -79,3 +79,29 @@ export function useBoard() {
   if (!ctx) throw new Error('useBoard must be inside BoardProvider');
   return ctx;
 }
+function moveTask(id, toColumnId, toIndex) {
+  setBoard(prev => {
+    const byColumn = new Map(prev.columns.map(c => [c.id, []]));
+    prev.tasks.forEach(t => {
+      if (byColumn.has(t.status)) byColumn.get(t.status).push(t);
+    });
+
+    let moving = null;
+    byColumn.forEach(list => {
+      const i = list.findIndex(t => t.id === id);
+      if (i !== -1) [moving] = list.splice(i, 1);
+    });
+    if (!moving) return prev;
+
+    const target = byColumn.get(toColumnId);
+    if (!target) return prev;
+    const insertAt = Math.max(0, Math.min(toIndex, target.length));
+    target.splice(insertAt, 0, { ...moving, status: toColumnId });
+
+    const sorted = [...prev.columns].sort((a, b) => a.order - b.order);
+    const tasks = [];
+    sorted.forEach(c => tasks.push(...(byColumn.get(c.id) || [])));
+
+    return { ...prev, tasks };
+  });
+}

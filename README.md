@@ -1,17 +1,49 @@
-# React + Vite
+# Boardly — Project Management Kanban Board
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive Kanban board built with React + Vite. Manage tasks across workflow
+columns with create/edit/delete, drag-and-drop, search, filters, and localStorage
+persistence.
 
-Currently, two official plugins are available:
+## Features
+- Five workflow columns: Backlog → To Do → In Progress → Review → Done
+- Create, edit, delete tasks (with confirmation)
+- Drag-and-drop between columns and within a column
+- Accessible "move to column" select on every card
+- Search by title/description
+- Filter by priority, assignee, due date
+- Empty-column and no-results states
+- Form validation with inline errors
+- Persistence via localStorage
+- Responsive: horizontal board on desktop, stacked on mobile
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- React 18 + JavaScript
+- Vite
+- Context API for state
+- @hello-pangea/dnd for drag-and-drop
+- Plain CSS with CSS variables
 
-## React Compiler
+## Setup
+\`\`\`bash
+npm install
+npm run dev
+\`\`\`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Data Model
+A board holds columns and a flat tasks array. Each task has a `status` field matching
+a column id. Rendering per column filters that array.
 
-## Expanding the Oxlint configuration
+## Decisions
+- **Flat tasks array + status** keeps search/filter trivial and reordering simple.
+- **Context** avoids prop-drilling the CRUD actions.
+- **Drag-and-drop disabled while filtering** because indexes refer to the filtered list.
+- **Accessible move select** on every card so keyboard users have a fallback.
+- **Sanitization on load** prevents a corrupted localStorage entry from crashing the app.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-# kanban_board
+## Known limitations
+- Single board (multi-board is a bonus feature)
+- No undo for deletion
+- No backend / no authentication
+
+## Live demo
+[Add deployment URL here]
